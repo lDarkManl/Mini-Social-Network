@@ -38,3 +38,16 @@ class TestUser:
         user1.add_friend(user2)
         user1.send_message(user2, "Привет!")
         assert len(user2.messages) == 1
+    
+    def test_send_message_to_friend_correct_text(self):
+        user1 = User("ivan", "password123")
+        user2 = User("maria", "password456")
+        user1.add_friend(user2)
+        user1.send_message(user2, "Привет!")
+        assert user2.messages[0]["text"] == "Привет!"
+    
+    def test_cannot_send_message_to_non_friend_returns_false(self):
+        user1 = User("ivan", "password123")
+        user2 = User("maria", "password456")
+        result = user1.send_message(user2, "Привет!")
+        assert result == False
