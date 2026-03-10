@@ -11,3 +11,11 @@ class SocialNetwork:
         user = User(username, password)
         self.users[username] = user
         return user
+    
+    def login(self, username, password):
+        if username not in self.users:
+            return None
+        user = self.users[username]
+        if user.password == password:
+            return user
+        return None
