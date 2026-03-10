@@ -20,3 +20,7 @@ class TestUser:
         user2 = User("maria", "password456")
         user1.add_friend(user2)
         assert user2 in user1.friends
+    
+    def test_user_has_empty_messages_list(self):
+        user = User("ivan", "password123")
+        assert user.messages == []
