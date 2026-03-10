@@ -16,3 +16,9 @@ class TestSocialNetwork:
         network = SocialNetwork()
         network.register("ivan", "password123")
         assert "ivan" in network.users
+    
+    def test_cannot_register_duplicate_username(self):
+        network = SocialNetwork()
+        network.register("ivan", "password123")
+        user2 = network.register("ivan", "password456")
+        assert user2 is None
