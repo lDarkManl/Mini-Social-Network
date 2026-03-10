@@ -31,3 +31,10 @@ class TestUser:
         user1.add_friend(user2)
         result = user1.send_message(user2, "Привет!")
         assert result == True
+    
+    def test_send_message_to_friend_adds_message(self):
+        user1 = User("ivan", "password123")
+        user2 = User("maria", "password456")
+        user1.add_friend(user2)
+        user1.send_message(user2, "Привет!")
+        assert len(user2.messages) == 1
