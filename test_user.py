@@ -51,3 +51,9 @@ class TestUser:
         user2 = User("maria", "password456")
         result = user1.send_message(user2, "Привет!")
         assert result == False
+    
+    def test_cannot_send_message_to_non_friend_no_messages(self):
+        user1 = User("ivan", "password123")
+        user2 = User("maria", "password456")
+        user1.send_message(user2, "Привет!")
+        assert len(user2.messages) == 0
