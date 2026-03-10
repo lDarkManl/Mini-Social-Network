@@ -28,3 +28,9 @@ class TestSocialNetwork:
         network.register("ivan", "password123")
         user = network.login("ivan", "password123")
         assert user is not None
+    
+    def test_login_success_correct_username(self):
+        network = SocialNetwork()
+        network.register("ivan", "password123")
+        user = network.login("ivan", "password123")
+        assert user.username == "ivan"
