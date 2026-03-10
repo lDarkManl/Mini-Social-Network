@@ -11,3 +11,8 @@ class TestSocialNetwork:
         network = SocialNetwork()
         user = network.register("ivan", "password123")
         assert user.username == "ivan"
+    
+    def test_register_user_adds_to_network(self):
+        network = SocialNetwork()
+        network.register("ivan", "password123")
+        assert "ivan" in network.users
