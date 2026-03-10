@@ -11,5 +11,7 @@ class User:
     
     def send_message(self, recipient, text):
         if recipient in self.friends:
+            message = {"from": self.username, "to": recipient.username, "text": text}
+            recipient.messages.append(message)
             return True
         return False
